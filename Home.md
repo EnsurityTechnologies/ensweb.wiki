@@ -7,5 +7,5 @@ This package will provide golang http server with lot of built-in functions. Thi
 * Audit logger
 * JWT Token generation & Validation
 * Built-in Authentication, Support for Custom Authenication & Autorization 
-* [Secure API](https://github.com/EnsurityTechnologies/ensweb/wiki/Secure-API)
+* [Secure API](Secure-API.md)
 
