@@ -80,7 +80,7 @@ wrap(shared-secret, in_object, out_object) {
 
     nonce = GenerateRand(gcm.NonceSize())
     
-	enc_data = gcm.Seal(nonce, nonce, data) 
+    enc_data = gcm.Seal(nonce, nonce, data) 
     // enc_data = (nonce, cipher_data)
 
     // json object
@@ -90,7 +90,7 @@ wrap(shared-secret, in_object, out_object) {
 }
 
 unwrap(shared-secret, in_object, out_object) {
-    enc_data = base64.decode(in_object.data)
+    enc_data = base64.decode(in_object["data"])
 
     key = genkey(shared-secret)
 
@@ -100,7 +100,7 @@ unwrap(shared-secret, in_object, out_object) {
 
     nonce, cipher_data = enc_data
     
-	dec_data = gcm.UnSeal(nonce, cipher_data)
+    dec_data = gcm.UnSeal(nonce, cipher_data)
 
     out_object = jsonunmarshal(dec_data) // deserialize
 }
